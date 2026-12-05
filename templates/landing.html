@@ -16,7 +16,7 @@
     </p>
     <div class="hero-actions">
         <a href="{{ url_for('register') }}" class="hero-btn">Create free account</a>
-        <a href="#how-it-works" class="hero-btn">See how it works</a>
+        <a href="#how-it-works" class="hero-btn" id="how-it-works-btn">See how it works</a>
     </div>
 
     <div class="hero-preview">
@@ -84,4 +84,45 @@
     </div>
 </section>
 
+<dialog class="video-modal" id="video-modal" aria-label="How Spendly works">
+    <button type="button" class="video-modal-close" aria-label="Close video">&times;</button>
+    <!-- Placeholder video: replace the ID in data-src -->
+    <iframe class="video-modal-frame"
+            data-src="https://www.youtube.com/embed/jNQXAC9IVRw"
+            title="How Spendly works"
+            allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen></iframe>
+</dialog>
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+    (function () {
+        var trigger = document.getElementById('how-it-works-btn');
+        var modal = document.getElementById('video-modal');
+        var frame = modal.querySelector('iframe');
+
+        trigger.addEventListener('click', function (event) {
+            event.preventDefault();
+            frame.src = frame.dataset.src;
+            modal.showModal();
+        });
+
+        modal.querySelector('.video-modal-close').addEventListener('click', function () {
+            modal.close();
+        });
+
+        // A click on the backdrop targets the dialog itself
+        modal.addEventListener('click', function (event) {
+            if (event.target === modal) modal.close();
+        });
+
+        // Fires for the button, outside clicks and Esc; unloading the iframe stops playback
+        modal.addEventListener('close', function () {
+            frame.removeAttribute('src');
+        });
+    })();
+</script>
 {% endblock %}

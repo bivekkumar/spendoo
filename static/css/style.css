@@ -600,3 +600,42 @@ a { color: inherit; text-decoration: none; }
 .legal-back a {
     color: var(--accent);
 }
+
+/* ------------------------------------------------------------------ */
+/* Video modal                                                         */
+/* ------------------------------------------------------------------ */
+
+.video-modal {
+    margin: auto;
+    width: min(800px, 92vw);
+    padding: 0;
+    border: none;
+    border-radius: var(--radius-md);
+    background: #000000;
+    overflow: visible;
+}
+
+.video-modal::backdrop { background: rgba(0, 0, 0, 0.7); }
+
+.video-modal-frame {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border: none;
+    border-radius: var(--radius-md);
+}
+
+.video-modal-close {
+    position: absolute;
+    top: -2.75rem;
+    right: 0;
+    width: 2.25rem;
+    height: 2.25rem;
+    border: none;
+    border-radius: 50%;
+    background: #ffffff;
+    color: var(--ink);
+    font-size: 1.5rem;
+    line-height: 1;
+    cursor: pointer;
+}
